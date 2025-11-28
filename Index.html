@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Startup Coach - Your Complete Business Launch Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .mindset-section {
+            background: linear-gradient(135deg, #a0845c 0%, #8b6914 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .mindset-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .viability-calculator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .viability-calculator h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .viability-calculator p {
+            text-align: center;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .input-group select {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            color: #2c3e50;
+        }
+        
+        .top-matches {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        .top-matches h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .match-item {
+            background: white;
+            color: #2c3e50;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .match-info {
+            flex: 1;
+        }
+        
+        .match-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .match-reason {
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .viability-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .score-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .score-high { background: #27ae60; }
+        .score-medium { background: #f39c12; }
+        .score-low { background: #e74c3c; }
+        
+        .score-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            justify-items: center;
+        }
+        
+        .business-grid .business-item {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .business-item {
+            border: 2px solid #888888;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .business-item:hover {
+            border-color: #888888;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .business-item.selected {
+            border-color: #888888;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 100%);
+        }
+        
+        .business-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .business-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: #667eea;
+            cursor: pointer;
+        }
+        
+        .business-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+        }
+        
+        .business-details {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .business-details.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-section h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .detail-section ul {
+            list-style: none;
+        }
+        
+        .detail-section li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .detail-section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .cost-breakdown {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .cost-breakdown h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .cost-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .action-plan {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .action-plan h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .plan-weeks {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .week-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .week-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .week-tasks {
+            list-style: none;
+        }
+        
+        .week-tasks li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .week-tasks input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: #667eea;
+        }
+        
+        .milestone {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .success-tips {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .success-tips h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tip-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="font-size: 1.8rem; margin-bottom: 20px; font-weight: 300; opacity: 0.9; font-family: 'Times New Roman', serif;">
+                بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </div>
+            <h1>AI Startup Coach</h1>
+            <p>Your Complete Guide to Launching a Profitable AI Business</p>
+        </div>
+        
+        <div class="content">
+            <div class="mindset-section">
+                <h2>Success Mindset: Your AI Journey Starts Here</h2>
+                <p>Every successful AI entrepreneur started exactly where you are now. The key is taking action, learning continuously, and staying persistent. Your unique perspective and dedication will set you apart in this rapidly growing market.</p>
+            </div>
+            
+            <div class="viability-calculator">
+                <h2>Find Your Perfect AI Business Match</h2>
+                <p>Answer these quick questions to get personalized viability scores for each business niche.</p>
+                
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label for="budget">Available Monthly Budget:</label>
+                        <select id="budget" onchange="calculateViability()">
+                            <option value="">Select budget range</option>
+                            <option value="low">Under $200/month</option>
+                            <option value="medium">$200-$500/month</option>
+                            <option value="high">Over $500/month</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="timeCommitment">Time Commitment:</label>
+                        <select id="timeCommitment" onchange="calculateViability()">
+                            <option value="">Select time availability</option>
+                            <option value="parttime">10-20 hours/week</option>
+                            <option value="substantial">20-35 hours/week</option>
+                            <option value="fulltime">35+ hours/week</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="techSkills">Technical Skills Level:</label>
+                        <select id="techSkills" onchange="calculateViability()">
+                            <option value="">Select skill level</option>
+                            <option value="beginner">Beginner - Basic computer skills</option>
+                            <option value="intermediate">Intermediate - Some tech experience</option>
+                            <option value="advanced">Advanced - Strong technical background</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="businessFocus">Business Focus:</label>
+                        <select id="businessFocus" onchange="calculateViability()">
+                            <option value="">Select focus area</option>
+                            <option value="local">Local clients preferred</option>
+                            <option value="online">Online/remote clients</option>
+                            <option value="both">Both local and online</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="topMatches" class="top-matches" style="display: none;">
+                    <h3>Your Top AI Business Matches</h3>
+                    <div id="matchesList"></div>
+                </div>
+            </div>
+            
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px; font-size: 2rem;">Choose Your AI Business Path</h2>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button class="cta-button" onclick="clearAllSelections()" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); font-size: 1rem; padding: 12px 25px;">Clear All Selections</button>
+            </div>
+            
+            <div class="business-grid" id="businessGrid">
+                <!-- Business items will be generated by JavaScript -->
+            </div>
+            
+            <div class="success-tips">
+                <h3>Your Path to Success</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>Start Small, Think Big</h4>
+                        <p>Begin with one niche and master it before expanding. Success comes from depth, not breadth.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Focus on Value</h4>
+                        <p>Always ask: "How does this solve a real problem?" Your success depends on the value you create.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Embrace Learning</h4>
+                        <p>The AI field evolves rapidly. Stay curious, keep learning, and adapt to new opportunities.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Build Relationships</h4>
+                        <p>Network with other entrepreneurs and potential clients. Your network is your net worth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>Ready to Transform Your Future?</h3>
+            <p>Join thousands of entrepreneurs who have launched successful AI businesses using this guide.</p>
+            <button class="cta-button" onclick="showMotivation()">Get Your Success Boost</button>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <h4 style="margin-bottom: 15px; font-size: 1.2rem;">Need Additional Assistance?</h4>
+                <p style="margin-bottom: 10px;">Contact Zaid Adib Ansari for personalized AI business coaching:</p>
+                <p style="margin-bottom: 5px;"><strong>Email:</strong> prozaid@thebalancedmiddlepathacademy.com</p>
+                <p><strong>Website:</strong> <a href="https://www.thebalancedmiddlepathacademy.com" style="color: #84fab0; text-decoration: none;">www.thebalancedmiddlepathacademy.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const businesses = [
+            {
+                title: "AI Automation for Small Businesses",
+                tools: ["Zapier", "Make.com", "Claude API", "ChatGPT API", "Airtable"],
+                skills: ["Process mapping", "API integration", "Client consultation", "Documentation"],
+                costs: [["Initial tools", "$50/month"], ["Training courses", "$200"], ["Marketing", "$100/month"], ["Total first month", "$350"]],
+                training: ["Zapier University (Free)", "Make Academy (Free)", "YouTube - Automation tutorials", "Coursera - Business Process Management ($39/month)", "Udemy - No-Code Automation courses ($20-50)"],
+                description: "Help small businesses automate repetitive tasks and workflows.",
+                viabilityFactors: { budget: "medium", techLevel: "beginner", timeCommitment: "parttime", businessFocus: "both" },
+                actionPlan: {
+                    week1: ["Complete Zapier University free course", "Set up Zapier and Make.com accounts", "Watch 5 automation tutorial videos"],
+                    week2: ["Practice creating 3 simple automations", "Join automation communities online", "Research local small businesses"],
+                    week3: ["Create portfolio of automation examples", "Design service packages and pricing", "Set up basic website or LinkedIn profile"],
+                    week4: ["Reach out to 10 potential clients", "Offer free consultation calls", "Create first client proposal"],
+                    milestone: "First paid automation project completed"
+                }
+            },
+            {
+                title: "AI Content Writing Service",
+                tools: ["Claude", "Jasper", "Copy.ai", "Grammarly", "Canva"],
+                skills: ["Content strategy", "SEO basics", "Brand voice development", "Editing"],
+                costs: [["AI tools", "$80/month"], ["Design software", "$20/month"], ["Website", "$30/month"], ["Total first month", "$130"]],
+                training: ["HubSpot Content Marketing Course (Free)", "Google Digital Marketing Course (Free)", "Copyblogger Blog (Free)", "Skillshare - Content Writing ($15/month)", "YouTube - AI Content Creation channels"],
+                description: "Create compelling content for businesses using AI assistance.",
+                viabilityFactors: { budget: "low", techLevel: "beginner", timeCommitment: "parttime", businessFocus: "online" },
+                actionPlan: {
+                    week1: ["Complete HubSpot Content Marketing Course", "Set up Claude and Grammarly accounts", "Study 10 high-performing blog posts"],
+                    week2: ["Write 5 sample blog posts using AI assistance", "Learn basic SEO principles", "Create content templates"],
+                    week3: ["Build portfolio website with samples", "Set up social media profiles", "Research content pricing"],
+                    week4: ["Pitch 15 businesses for content services", "Create content packages", "Send first proposals"],
+                    milestone: "First content client secured with ongoing retainer"
+                }
+            },
+            {
+                title: "AI Social Media Management",
+                tools: ["Buffer", "Hootsuite", "Claude", "Canva", "Later"],
+                skills: ["Social strategy", "Content creation", "Analytics", "Community management"],
+                costs: [["Management tools", "$60/month"], ["Design software", "$20/month"], ["Analytics tools", "$40/month"], ["Total first month", "$120"]],
+                training: ["Facebook Blueprint (Free)", "Buffer Academy (Free)", "Hootsuite Academy (Free)", "YouTube - Social Media Strategy", "HubSpot Social Media Certification (Free)"],
+                description: "Manage social media accounts with AI-generated content and scheduling.",
+                viabilityFactors: { budget: "low", techLevel: "beginner", timeCommitment: "parttime", businessFocus: "both" },
+                actionPlan: {
+                    week1: ["Complete Facebook Blueprint course", "Set up Buffer and Canva accounts", "Analyze 20 successful social media accounts"],
+                    week2: ["Create 30 days of content using AI", "Learn scheduling best practices", "Study social media analytics"],
+                    week3: ["Build portfolio showing before/after", "Create social media audit checklist", "Set up service packages"],
+                    week4: ["Audit 20 local business social accounts", "Pitch management services", "Secure first client"],
+                    milestone: "Managing 3+ social media accounts with measurable growth"
+                }
+            }
+        ];
+
+        function calculateViability() {
+            const budget = document.getElementById('budget').value;
+            const timeCommitment = document.getElementById('timeCommitment').value;
+            const techSkills = document.getElementById('techSkills').value;
+            const businessFocus = document.getElementById('businessFocus').value;
+            
+            if (!budget || !timeCommitment || !techSkills || !businessFocus) {
+                document.getElementById('topMatches').style.display = 'none';
+                return;
+            }
+            
+            const userProfile = { budget, timeCommitment, techSkills, businessFocus };
+            const scoredBusinesses = businesses.map((business, index) => {
+                const score = calculateBusinessScore(business.viabilityFactors, userProfile);
+                return { ...business, score, index };
+            }).sort((a, b) => b.score - a.score);
+            
+            displayTopMatches(scoredBusinesses.slice(0, 3));
+        }
+        
+        function calculateBusinessScore(businessFactors, userProfile) {
+            let score = 0;
+            
+            if (businessFactors.budget === userProfile.budget) score += 25;
+            else if (businessFactors.budget === 'low' && userProfile.budget === 'medium') score += 20;
+            else if (businessFactors.budget === 'medium' && userProfile.budget === 'high') score += 20;
+            else if (businessFactors.budget === 'low' && userProfile.budget === 'high') score += 15;
+            
+            if (businessFactors.techLevel === userProfile.techSkills) score += 25;
+            else if (businessFactors.techLevel === 'beginner' && userProfile.techSkills === 'intermediate') score += 20;
+            else if (businessFactors.techLevel === 'beginner' && userProfile.techSkills === 'advanced') score += 15;
+            else if (businessFactors.techLevel === 'intermediate' && userProfile.techSkills === 'advanced') score += 20;
+            
+            if (businessFactors.timeCommitment === userProfile.timeCommitment) score += 25;
+            else if (businessFactors.timeCommitment === 'parttime' && userProfile.timeCommitment === 'substantial') score += 20;
+            else if (businessFactors.timeCommitment === 'parttime' && userProfile.timeCommitment === 'fulltime') score += 15;
+            else if (businessFactors.timeCommitment === 'substantial' && userProfile.timeCommitment === 'fulltime') score += 20;
+            
+            if (businessFactors.businessFocus === userProfile.businessFocus || businessFactors.businessFocus === 'both' || userProfile.businessFocus === 'both') score += 25;
+            
+            return Math.min(score, 100);
+        }
+        
+        function displayTopMatches(topBusinesses) {
+            const matchesList = document.getElementById('matchesList');
+            matchesList.innerHTML = topBusinesses.map(business => {
+                const scoreClass = business.score >= 80 ? 'score-high' : business.score >= 60 ? 'score-medium' : 'score-low';
+                const scoreLabel = business.score >= 80 ? 'Excellent' : business.score >= 60 ? 'Good' : 'Fair';
+                const reason = getMatchReason(business);
+                
+                return `
+                    <div class="match-item">
+                        <div class="match-info">
+                            <div class="match-title">${business.title}</div>
+                            <div class="match-reason">${reason}</div>
+                        </div>
+                        <div class="viability-score">
+                            <div class="score-circle ${scoreClass}">${business.score}%</div>
+                            <div class="score-label">${scoreLabel} Match</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('topMatches').style.display = 'block';
+        }
+        
+        function getMatchReason(business) {
+            const reasons = [];
+            const userBudget = document.getElementById('budget').value;
+            const userTech = document.getElementById('techSkills').value;
+            
+            if (business.viabilityFactors.budget === 'low') reasons.push('low startup cost');
+            if (business.viabilityFactors.techLevel === userTech) reasons.push('matches your tech skills');
+            if (business.viabilityFactors.timeCommitment === 'parttime') reasons.push('flexible time commitment');
+            if (business.viabilityFactors.businessFocus === 'online') reasons.push('work from anywhere');
+            
+            return reasons.length > 0 ? `Great fit: ${reasons.slice(0, 2).join(', ')}` : 'Solid opportunity for your profile';
+        }
+
+        function createBusinessItem(business, index) {
+            return `
+                <div class="business-item" data-index="${index}">
+                    <div class="business-checkbox">
+                        <input type="checkbox" id="business${index}" onchange="toggleBusiness(${index})">
+                        <label for="business${index}" class="business-title">${business.title}</label>
+                    </div>
+                    <p style="color: #666; margin-bottom: 15px;">${business.description}</p>
+                    
+                    <div class="business-details" id="details${index}">
+                        <div class="detail-section">
+                            <h4>Required Tools</h4>
+                            <ul>
+                                ${business.tools.map(tool => `<li>${tool}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Essential Skills</h4>
+                            <ul>
+                                ${business.skills.map(skill => `<li>${skill}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>Free & Affordable Training</h4>
+                            <ul>
+                                ${business.training.map(training => `<li>${training}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="cost-breakdown">
+                            <h4>Startup Cost Breakdown</h4>
+                            ${business.costs.map(cost => `
+                                <div class="cost-item">
+                                    <span>${cost[0]}</span>
+                                    <span>${cost[1]}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        ${business.actionPlan ? `
+                            <div class="action-plan">
+                                <h4>Your 30-Day Action Plan</h4>
+                                <div class="plan-weeks">
+                                    <div class="week-section">
+                                        <div class="week-title">Week 1: Foundation</div>
+                                        <ul class="week-tasks">
+                                            ${business.actionPlan.week1.map(task => `<li><input type="checkbox"> ${task}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="week-section">
+                                        <div class="week-title">Week 2: Development</div>
+                                        <ul class="week-tasks">
+                                            ${business.actionPlan.week2.map(task => `<li><input type="checkbox"> ${task}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="week-section">
+                                        <div class="week-title">Week 3: Setup</div>
+                                        <ul class="week-tasks">
+                                            ${business.actionPlan.week3.map(task => `<li><input type="checkbox"> ${task}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="week-section">
+                                        <div class="week-title">Week 4: Launch</div>
+                                        <ul class="week-tasks">
+                                            ${business.actionPlan.week4.map(task => `<li><input type="checkbox"> ${task}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="milestone">🎯 Success Milestone: ${business.actionPlan.milestone}</div>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function initializeBusinesses() {
+            const grid = document.getElementById('businessGrid');
+            grid.innerHTML = businesses.map((business, index) => createBusinessItem(business, index)).join('');
+        }
+
+        function toggleBusiness(index) {
+            const checkbox = document.getElementById(`business${index}`);
+            const details = document.getElementById(`details${index}`);
+            const item = document.querySelector(`[data-index="${index}"]`);
+            
+            if (checkbox.checked) {
+                details.classList.add('show');
+                item.classList.add('selected');
+            } else {
+                details.classList.remove('show');
+                item.classList.remove('selected');
+            }
+        }
+
+        function clearAllSelections() {
+            businesses.forEach((_, index) => {
+                const checkbox = document.getElementById(`business${index}`);
+                const details = document.getElementById(`details${index}`);
+                const item = document.querySelector(`[data-index="${index}"]`);
+                
+                if (checkbox && checkbox.checked) {
+                    checkbox.checked = false;
+                    details.classList.remove('show');
+                    item.classList.remove('selected');
+                }
+            });
+        }
+
+        function showMotivation() {
+            const motivationalMessages = [
+                "Success is not final, failure is not fatal: it is the courage to continue that counts. Your AI journey starts with a single step!",
+                "The best time to plant a tree was 20 years ago. The second best time is now. Start your AI business today!",
+                "Every expert was once a beginner. Every pro was once an amateur. Your potential is unlimited!",
+                "The future belongs to those who believe in the beauty of their dreams. Your AI business dream is valid and achievable!",
+                "You don't have to be great to get started, but you have to get started to be great. Take action today!"
+            ];
+            
+            const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+            alert(randomMessage);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBusinesses();
+        });
+    </script>
+</body>
+</html>
